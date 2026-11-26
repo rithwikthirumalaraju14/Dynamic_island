@@ -1,0 +1,17 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permissions for the island window",
+  "windows": ["main", "buddy", "agents", "picker"],
+  "permissions": [
+    "core:default",
+    "drag:default",
+    "core:window:allow-set-focus",
+    "core:window:allow-start-dragging",
+    "store:default",
+    "clipboard-manager:allow-write-text",
+    "autostart:default",
+    "dialog:allow-open",
+    "updater:default"
+  ]
+}

@@ -1,0 +1,48 @@
+[
+  {
+    "version": "0.9.4",
+    "date": "2026-11-06",
+    "title": "Discover: a songs app in the notch",
+    "items": [
+      "Discover (in the Music tab): search any song and play it right in the notch, from YouTube Music in YouTube's own player",
+      "An Up next that stays on topic: same mood and language as the song you picked, no covers or teaser clips, and it learns from what you skip and like",
+      "Playlists, Liked songs, a queue (Play next, Add to queue), shuffle, and an Autoplay switch for when the queue runs out",
+      "Synced lyrics that follow the song (from LRCLIB), and charts for your country on Home",
+      "Import a playlist from a YouTube Music link, or paste a song list from Spotify or Apple Music",
+      "New keys: Ctrl+Alt+N next song (Shift for previous), Ctrl+Alt+Shift+H like it, Ctrl+Alt+D open Discover; in Discover, Space, Shift+arrows, L and Y",
+      "The glow under the notch swells with the beat, and the eyes and your pet dance along in step (Settings → Appearance)",
+      "Hanging lines stay while your cursor is on them, roll up when you click elsewhere, and Ctrl+Alt+L adds the other line",
+      "The quick bar's player no longer vanishes, and the quick bar has its own page in Settings",
+      "\"Edge\" no longer shows as the app in Now playing, and the quick bar shows one label per button"
+    ]
+  },
+  {
+    "version": "0.9.3",
+    "date": "2026-11-05",
+    "title": "A proper calendar, more agents, a colour picker that works",
+    "items": [
+      "Plan works like a real calendar: repeat every N days or weeks on the days you choose, monthly or yearly, and end after a date or a number of times",
+      "Change or delete one event, this and the following ones, or the whole series, with Undo",
+      "Tap an event for its details: when, repeat, reminders, place, notes and the meeting link",
+      "A new All view lists every event and task, with search, ticking several to delete, and deleting a date range",
+      "Events can last several days, have more than one reminder, and need a name before they save",
+      "Tasks can repeat (\"every monday\" in the add box works too), get a time, and remind you on the notch",
+      "Codex, GitHub Copilot CLI and Gemini CLI now connect and report to the notch like Claude Code",
+      "The colour picker picks the real colour (it gave black on many PCs) and its shortcut can be changed",
+      "Updates show along the bottom of the open notch with a Restart button, and each update tells you what changed"
+    ]
+  },
+  {
+    "version": "0.9.2",
+    "date": "2026-11-02",
+    "title": "Tools, phone transfers and living lines",
+    "items": [
+      "Tools → Files redesigned, with live progress everywhere",
+      "Send files and text to and from your phone, with live progress and Disconnect",
+      "Hanging lines with a pet that lives on them, with shortcuts you can change (Ctrl+Alt+L for both)",
+      "Now playing on the quick bar, and a face in the header that reacts to each tab",
+      "Library (was Stash) opens on Clipboard",
+      "Tidier Settings with search"
+    ]
+  }
+]

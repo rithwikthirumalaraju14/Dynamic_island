@@ -1,0 +1,4 @@
+# Cloudflare Pages headers.
+# File names under /assets/ change with every build, so they can be kept for good.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

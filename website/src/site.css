@@ -1,0 +1,374 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Geist", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "Geist Mono", "Cascadia Code", Consolas, monospace;
+
+  --color-bg: #060608;
+  --color-island: #050507;
+  --color-panel: #101015;
+  --color-ink: #f5f5f7;
+  --color-ink-2: rgb(245 245 247 / 0.7);
+  --color-ink-3: rgb(245 245 247 / 0.46);
+  --color-ink-4: rgb(245 245 247 / 0.24);
+  --color-violet: #8b7bff;
+  --color-pink: #ff8fb8;
+  --color-mint: #3fe0b0;
+  --color-amber: #ffc94a;
+  --color-good: #3fe0b0;
+  --color-bad: #ff6b7d;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --accent: #8b7bff;
+}
+
+html {
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+::selection {
+  background: color-mix(in oklab, var(--accent) 45%, transparent);
+  color: white;
+}
+
+/* Film grain over everything: keeps the gradients from looking digital. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  /* above the page, below the live notch (50) and the roaming pet (45) */
+  z-index: 44;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* The "desktop wallpaper": slow aurora light behind the hero. */
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.aurora span {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: 0.55;
+  will-change: transform;
+}
+.aurora .a1 {
+  width: 62vw;
+  height: 42vw;
+  left: 19vw;
+  top: -24vw;
+  background: radial-gradient(closest-side, #6b55ff, transparent);
+  animation: drift1 18s ease-in-out infinite alternate;
+}
+.aurora .a2 {
+  width: 40vw;
+  height: 34vw;
+  left: -8vw;
+  top: 22vh;
+  background: radial-gradient(closest-side, #1fb38a, transparent);
+  opacity: 0.32;
+  animation: drift2 22s ease-in-out infinite alternate;
+}
+.aurora .a3 {
+  width: 38vw;
+  height: 30vw;
+  right: -6vw;
+  top: 30vh;
+  background: radial-gradient(closest-side, #ff6fa8, transparent);
+  opacity: 0.3;
+  animation: drift3 26s ease-in-out infinite alternate;
+}
+@keyframes drift1 {
+  to {
+    transform: translate3d(6vw, 4vw, 0) scale(1.08);
+  }
+}
+@keyframes drift2 {
+  to {
+    transform: translate3d(8vw, -6vh, 0) scale(1.1);
+  }
+}
+@keyframes drift3 {
+  to {
+    transform: translate3d(-6vw, 8vh, 0) scale(0.92);
+  }
+}
+
+/* A faint grid that fades out toward the edges: "this is a screen". */
+.screen-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent 75%);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #c9c1ff 0%, #ff9fc6 45%, #ffd27a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glass card used across sections. */
+.glass {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.02));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), inset 0 0 0 1px rgb(255 255 255 / 0.06), 0 30px 60px -30px rgb(0 0 0 / 0.8);
+}
+
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .aurora span,
+  .caret::after {
+    animation: none;
+  }
+}
+
+/* Music equaliser bars. */
+.eq-bar {
+  animation: eq 0.9s ease-in-out infinite alternate;
+}
+@keyframes eq {
+  from {
+    transform: scaleY(0.18);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* A soft light that follows the cursor across a card. */
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--spot, #fff) 18%, transparent), transparent 70%);
+}
+.spotlight:hover::before {
+  opacity: 1;
+}
+
+/* An endless row (supported apps and agents). */
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Bento tiles: glass, plus a gradient edge that lights up near the cursor. */
+.tile {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 30px 60px -30px rgb(0 0 0 / 0.85);
+  transform-style: preserve-3d;
+}
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--spot, #fff) 85%, white), rgb(255 255 255 / 0.07) 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.55;
+  transition: opacity 0.3s;
+}
+.tile:hover::after {
+  opacity: 1;
+}
+
+/* Stash: the clip cards fan out on hover. */
+.fan {
+  transform: translateX(-50%) translateY(calc(var(--i) * 12px + 12px)) rotate(calc(var(--i) * 2deg)) scale(calc(1 - var(--i) * var(--i) * 0.04));
+}
+.group:hover .fan {
+  transform: translateX(calc(-50% + var(--i) * 30px)) translateY(calc(var(--i) * 32px + 40px)) rotate(calc(var(--i) * 4deg));
+}
+
+/* Privacy: data packets that never reach the cloud. */
+.packet {
+  left: 0;
+  animation: packet 1.8s ease-in-out infinite;
+}
+@keyframes packet {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    left: 70%;
+    opacity: 1;
+  }
+  80%,
+  100% {
+    left: 70%;
+    opacity: 0;
+  }
+}
+
+/* Auto-hide: a video goes fullscreen, the notch slides away, and back. */
+.screen-wall {
+  background: radial-gradient(80% 90% at 30% 20%, #2a2260, transparent), radial-gradient(70% 80% at 80% 90%, #0f4a3c, transparent);
+}
+.mini-video {
+  animation: mini-video 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.mini-notch {
+  animation: mini-notch 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes mini-video {
+  0%,
+  15% {
+    clip-path: inset(38% 32% 22% 32% round 8px);
+  }
+  35%,
+  70% {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+  90%,
+  100% {
+    clip-path: inset(38% 32% 22% 32% round 8px);
+  }
+}
+/* Only slides up and down: the element's own -translate-x-1/2 keeps it centred. */
+@keyframes mini-notch {
+  0%,
+  25% {
+    transform: translateY(0);
+  }
+  35%,
+  70% {
+    transform: translateY(-120%);
+  }
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Teleprompter: the script rolls up. */
+.prompter {
+  animation: prompter 16s linear infinite;
+}
+@keyframes prompter {
+  from {
+    transform: translateY(40%);
+  }
+  to {
+    transform: translateY(-60%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .packet,
+  .mini-video,
+  .mini-notch,
+  .prompter {
+    animation: none;
+  }
+}
+
+/* Split headline words: room for descenders and italics inside the mask. */
+.split-mask {
+  padding: 0.08em 0.04em 0.16em;
+  margin: -0.08em -0.04em -0.16em;
+}
+
+/* Phones, touch screens and reduced motion: each chapter shows one clean, stacked picture
+   instead of the desktop film's overlapping windows. */
+@media not all and (min-width: 1024px) and (pointer: fine) {
+  [data-stage] {
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  [data-stage] > :not([data-mobile]) {
+    display: none !important;
+  }
+  [data-stage] > [data-mobile] {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  [data-stage] > [data-ring] {
+    max-width: 340px !important;
+    margin-inline: auto !important;
+  }
+  [data-stage] [data-qa-text]::after {
+    display: none;
+  }
+  [data-stage] [data-toast] {
+    margin-left: 0 !important;
+  }
+  [data-stage] [data-phone-prompter] {
+    display: block !important;
+  }
+  .prompter-scroll {
+    animation: prompter-scroll 11s linear infinite;
+  }
+}
+@keyframes prompter-scroll {
+  from { transform: translateY(14px); }
+  to { transform: translateY(-110px); }
+}

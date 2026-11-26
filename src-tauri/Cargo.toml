@@ -1,0 +1,114 @@
+[package]
+name = "my-island"
+version = "0.9.4"
+description = "A Dynamic Island for Windows"
+edition = "2021"
+
+[lib]
+name = "my_island_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "protocol-asset", "image-png"] }
+tauri-plugin-store = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = "0.35"
+arboard = "3"
+# Copied images (PNG), and the Workshop's image jobs: read and write the everyday formats.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp", "tiff", "ico"] }
+# Workshop: shrink, merge and split PDFs, and build PDFs from images.
+lopdf = { version = "0.46", default-features = false }
+# Workshop: make and read QR codes.
+qrcode = { version = "0.14", default-features = false }
+rqrr = "0.11"
+ureq = "2"
+tiny_http = "0.12"
+crypto_secretbox = "0.1"
+windows-future = "0.2"
+regex = "1"
+base64 = "0.22"
+tauri-plugin-drag = "2.1.1"
+tauri-plugin-updater = "2"
+# License keys: signed offline by the author, checked offline by the app.
+ed25519-dalek = "2"
+getrandom = "0.3"
+
+[target.'cfg(windows)'.dependencies]
+# Already built for Tauri; used to set the WebView2 memory target while the island is closed.
+webview2-com = "0.39"
+windows-core-62 = { package = "windows-core", version = "0.62" }
+windows-core = "0.61"
+windows-collections = "0.2"
+winreg = "0.55"
+windows = { version = "0.61", features = [
+  "ApplicationModel",
+  "Data_Pdf",
+  "Devices_Bluetooth",
+  "Devices_Enumeration",
+  "Foundation",
+  "Foundation_Collections",
+  "Globalization",
+  "Graphics_Imaging",
+  "Media_Control",
+  "Media_MediaProperties",
+  "Media_Transcoding",
+  "Media_Ocr",
+  "Media_SpeechRecognition",
+  "Storage",
+  "Storage_Streams",
+  "UI_Notifications",
+  "UI_Notifications_Management",
+  "Win32_Foundation",
+  "Win32_Graphics_Dwm",
+  "Win32_Graphics_Gdi",
+  "Win32_Graphics_Imaging",
+  "Win32_Media_Audio",
+  "Win32_NetworkManagement_IpHelper",
+  "Win32_Networking_WinSock",
+  "Win32_Media_Audio_Endpoints",
+  "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage",
+  "Win32_System_Variant",
+  "Win32_System_Power",
+  "Win32_System_Shutdown",
+  "Win32_System_Registry",
+  "Win32_System_DataExchange",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_Memory",
+  "Win32_System_SystemInformation",
+  "Win32_System_SystemServices",
+  "Win32_System_Threading",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Ole",
+  "Win32_UI_Accessibility",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell",
+  "Win32_UI_Shell_Common",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+# Full debug info for ~425 deps made every relink take minutes.
+[profile.dev]
+debug = "line-tables-only"
+incremental = true
+
+[profile.dev.package."*"]
+debug = false
+
+# Thin LTO + parallel codegen: near-identical speed/size, builds many times faster than fat LTO.
+[profile.release]
+codegen-units = 16
+lto = "thin"
+opt-level = "s"
+panic = "abort"
+strip = true
